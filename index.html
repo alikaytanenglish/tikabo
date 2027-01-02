@@ -138,7 +138,7 @@ button,input{line-height:1.3}
 @media (min-width:700px){#menu{position:relative}#menu .copy{position:absolute;left:0;right:0;bottom:4px;margin:0}}
 #menu .who{margin:-4px 0;gap:4px 12px}.who button{min-height:44px;font-size:1.15rem!important}.who button small,.nocode small{font-size:.9em;color:#b23a00}
 @media (min-width:501px) and (max-height:830px){#menu:has(.hero) #logo{width:40vh}#menu:has(.hero) .hero{padding-block:3px;font-size:1.4rem}}
-.nocode button{min-height:44px}.first a{color:#fff}#menu .lost{margin:0;max-width:620px;font-size:1.1rem;font-weight:600;line-height:1.35;text-shadow:0 1px 3px #16255c}.lost small{display:block;font-size:1em}
+.nocode button{min-height:44px}.first a,.lost a{color:#fff}#menu .lost{margin:0;max-width:620px;font-size:1.1rem;font-weight:600;line-height:1.35;text-shadow:0 1px 3px #16255c}.lost small{display:block;font-size:1em}
 .eye{position:relative;display:inline-flex;max-width:100%}.eye input{padding-right:60px;box-sizing:border-box}#menu .eye button{all:unset;position:absolute;right:8px;top:0;bottom:0;width:46px;display:grid;place-items:center;cursor:pointer;color:#16255c}.eye svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}#menu .eye button:focus-visible{outline:3px solid #ff9a1f;border-radius:10px}.eye .off path:last-child{display:none}
 .mini button{min-width:0;font-size:1rem;padding:4px 16px;background:#fffdf5;box-shadow:0 3px 0 #16255c}
 #menu .note{max-width:620px;margin:0;font-size:1.25rem;background:#fffdf5;color:#16255c;border:3px solid #16255c;border-radius:14px;padding:6px 16px}#menu .note.bad{background:#ffd9d3}
@@ -17952,7 +17952,8 @@ function askCode(title,text,type,check,only,help){   // only: no way back to the
   const more=[];
   if(help){
     const d=mini(two(el("button","",()=>{location.href=location.pathname+"?deneme"}),"No code? Try the game"," · Kodum yok, denemek istiyorum"));d.classList.add("nocode");more.push(d);
-    if(type==="text"){const p=two(el("p"),"Lost your code? Ask your English teacher.","Kodunu kaybettiysen İngilizce öğretmenine sor.");p.className="lost";more.push(p)}
+    if(type==="text"){const p=two(el("p"),"Lost your code? Ask your English teacher.","Kodunu kaybettiysen İngilizce öğretmenine sor.");p.className="lost";more.push(p);
+      const t=two(el("p"),"Teachers: ","Öğretmenler soru ve önerilerini buraya yazabilir."),a=el("a","iletisim@enbika.com");a.href="mailto:iletisim@enbika.com";t.firstChild.after(a);t.className="lost";more.push(t)}
   }
   show(el("h1",title),msg,help&&type==="text"?eye(i):i,ok,...more,...(only?[]:[backTo(main)]));i.focus();
 }
