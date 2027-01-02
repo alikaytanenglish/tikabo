@@ -44,5 +44,8 @@ Ders kitaplarından ve Millî Eğitim Bakanlığı kaynaklarından gelen kısım
 
 *All rights reserved. The original parts of this game may not be copied, republished or sold without permission. Textbook, ministry and third-party material belongs to its owners.*
 
+## Google'da görünme
+Ana sayfanın Google'da çıkan başlığı ve açıklaması `index.html` dosyasının başındadır, bilerek Türkçedir. `sitemap.xml` Google'a üç sayfayı bildirir (oyun, tanıtım, veliler). Yeni bir tanıtım sayfası eklenince oraya da yazın.
+
 ## Alan adı
 `CNAME` dosyası siteyi enbika.com adresine bağlar, silmeyin. DNS kayıtları Porkbun'dadır. Eski adres (alikaytanenglish.github.io/tikabo) GitHub tarafından buraya yönlendirilir.
