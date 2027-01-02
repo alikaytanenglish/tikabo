@@ -95,6 +95,12 @@ button,input{line-height:1.3}
   .tiles b{margin:6px 2px 0;font-size:1.2rem}.tiles small{margin:0 3px;font-size:.94rem}.tiles small+small{font-size:.86rem}
 }
 @media (max-width:350px){.tiles b{font-size:1.08rem}.tiles small{font-size:.85rem}.tiles small+small{font-size:.8rem}}
+/* the lists of grades and themes: the picture and the name of the part, what it is in English (navy) and Turkish (orange) */
+.what{display:flex;align-items:stretch;box-sizing:border-box;max-width:min(480px,100%);background:#fffdf5;color:#16255c;border:3px solid #16255c;border-radius:20px;overflow:hidden;box-shadow:0 4px 0 var(--d),0 7px 0 #16255c;text-align:left;margin-bottom:6px}
+.what .pic{flex:none;box-sizing:content-box;width:54px;height:auto;padding:8px 14px;background:var(--c);border-right:3px solid #16255c;display:grid;place-items:center}.what .pic svg{height:54px}
+.what>div{padding:6px 20px 7px 16px;align-self:center}.what b,.what small{display:block;line-height:1.25}.what b{font-size:1.45rem;font-weight:800}.what small{font-size:1.06rem;font-weight:800}.what small+small{color:#b23a00;font-size:.95rem;font-weight:600}
+@media (max-width:500px){.what .pic{width:42px;padding:6px 10px}.what .pic svg{height:42px}.what b{font-size:1.25rem}.what small{font-size:1rem}.what small+small{font-size:.9rem}.what>div{padding:4px 14px 5px 12px}}
+@media (min-width:1600px) and (min-height:900px){.what{max-width:640px}.what .pic{width:76px}.what .pic svg{height:76px}.what b{font-size:1.9rem}.what small{font-size:1.35rem}.what small+small{font-size:1.2rem}}
 .mini{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem}
 /* MY PATH: the first screen of a student who signed in */
 #next{position:fixed;left:50%;bottom:6px;translate:-50% 0;min-width:0;z-index:5;white-space:nowrap;font-size:1.15rem;padding:5px 20px;background:#b5ec8c;border:3px solid #16255c;box-shadow:0 3px 0 #16255c}
@@ -7616,7 +7622,7 @@ function setup(){
       group("Boxes for each team","rounds",[3,4,5,6].map(n=>[n,n])),
       group("Questions","kind",[["mix","🎲 Mixed"],["p","👆 Choose"],["g","✏️ Fill in"],["o","🧩 Order"],["b","🔎 Mistakes"],["q","📝 Test"]]),
       group("Surprise boxes","surprise",[[true,"🎁 On"],[false,"Off"]])),
-    info,div("mb-row",btn("▶ Start game",like?"":"go",start)));
+    info,div("mb-row",btn("❓ Rules","",()=>rulesCard.open()),btn("▶ Start game",like?"":"go",start)));
 }
 
 // questions this class has not seen yet (or saw longest ago) come first
@@ -7857,6 +7863,8 @@ main.mb{max-width:none;height:100dvh;padding:1rem 1.6rem 4.4rem;display:flex;fle
 .mb-theme .mb-opts{display:grid;grid-template-columns:repeat(3,1fr)}.mb-theme .mb-opts button{font-size:1.15rem;padding:.35rem .5rem}
 .mb-cols{display:grid;grid-template-columns:1.35fr 1fr;gap:.9rem}
 .mb-setup .mb-info{color:#fff;font-size:1.25rem}
+/* phone: room for the full screen button next to Start */
+@media(max-width:640px){.mb-setup>.mb-row:last-child{align-self:flex-start;gap:.7rem}.mb-setup>.mb-row:last-child .go{font-size:1.5rem;padding:.6rem 1.3rem}}
 .mb-again{background:#b5ec8c}.mb .mb-like{font-size:1.5rem;padding:.3rem 1.6rem .4rem;line-height:1.2}.mb-like small{display:block;font-size:1.1rem;font-weight:600}@media(max-width:700px){.mb-top.mb-top{flex-wrap:nowrap;width:100%}.mb .mb-top button{flex:1 1 0;font-size:1.25rem;padding:.3rem .5rem .4rem}}
 /* teams */
 .mb-strip{display:flex;gap:.8rem;justify-content:center;width:100%;max-width:92rem}
@@ -16043,7 +16051,7 @@ html,body{margin:0;background:#dfe5ee;color:#000;font-family:Arial,"Liberation S
 /* wide screen: the settings stand on the left, the paper is on the right. Narrow screen: the settings are above the paper. */
 @media screen and (min-width:900px){#bar{position:fixed;left:0;top:0;bottom:0;z-index:5;width:326px;overflow-y:auto;border-bottom:0;border-right:3px solid #16255c;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:9px;padding:12px 12px 52px;font-size:15px}
 #bar>*,#bar .units,#bar #msg{flex:none}#bar .units{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px}#bar .units label{font-size:14px;padding:2px 8px}#bar .units button{align-self:flex-start}
-#bar label.t{display:grid;gap:3px}#bar input[type=text]{width:100%}#bar .p{order:1;position:sticky;bottom:40px;background:#fffdf5;box-shadow:0 40px 0 #fffdf5;border-top:2px solid #c9d3e6;padding-top:9px}#msg{font-size:13.5px}body{padding-left:326px}}
+#bar label.t{display:grid;gap:3px}#bar input[type=text]{width:100%}#bar .p{order:1;position:sticky;bottom:40px;background:#fffdf5;box-shadow:0 40px 0 #fffdf5;border-top:2px solid #c9d3e6;padding-top:9px}#bar .p{gap:6px 5px}#bar .p button{padding:5px 8px;font-size:14px}#msg{font-size:13.5px}body{padding-left:326px}}
 #pages{padding:16px 0 70px}
 .page{width:210mm;height:296.5mm;margin:0 auto 16px;padding:9mm 11mm 8mm;background:#fff;display:flex;flex-direction:column;overflow:hidden;position:relative;font-size:10pt;line-height:1.28}
 #lab{position:absolute;left:-9999px;top:0;width:90mm;visibility:hidden;font-size:10pt;line-height:1.28}
@@ -16051,6 +16059,9 @@ html,body{margin:0;background:#dfe5ee;color:#000;font-family:Arial,"Liberation S
 .head h1{font-size:13pt;margin:0 14mm 2.6mm;text-align:center;line-height:5.3mm;white-space:nowrap}
 .head .abc{position:absolute;right:2.5mm;top:1.6mm;border:.4mm solid #000;border-radius:50%;width:8mm;height:8mm;line-height:7.2mm;text-align:center;font-weight:700;font-size:13pt}
 .lines{display:flex;gap:3mm;font-size:9.5pt}.lines span{display:flex;gap:1.5mm;white-space:nowrap;flex:1}.lines span:after{content:"";flex:1;border-bottom:.25mm solid #000}.lines .w{flex:2.6}.lines .s:after{content:"/ 100";border:0;text-align:right}
+.mark{display:none;position:absolute;left:2.5mm;top:1.8mm;border:.4mm solid #000;border-radius:1.5mm;padding:0 2mm;font-weight:700;font-size:10pt;line-height:5.4mm}.marked .mark{display:block}
+/* an outline takes no room, so the marked test has the same lines as the test of the students */
+.marked li.ok{outline:.6mm solid #000;outline-offset:.35mm;border-radius:1mm;position:relative}
 .info{font-size:9pt;text-align:center;margin-top:2mm}
 .foot{flex:none;display:flex;justify-content:space-between;font-size:8pt;padding-top:1.5mm}
 .cols{flex:1;min-height:0;display:grid;grid-template-columns:90mm 90mm;gap:8mm;position:relative}
@@ -16124,7 +16135,7 @@ function draw(d,no,order,tool){
   const q=mk("div","q"),how=mk("div","how",mk("b","",no+"."),mk("span","",bare(d.how))),src=mk("div","src"),ask=mk("div","ask"),ol=mk("ol");
   src.innerHTML=d.src;ask.innerHTML=d.q;if(/picture text/i.test(d.how))src.classList.add("big");paper(src);
   if(d.o.every(o=>wide(QZ.label(o))<35.5))ol.className="two";
-  order.forEach((i,n)=>ol.append(mk("li","",mk("b","","ABCD"[n]+")"),mk("span","",QZ.label(d.o[i])))));
+  order.forEach((i,n)=>ol.append(mk("li",i?"":"ok",mk("b","","ABCD"[n]+")"),mk("span","",QZ.label(d.o[i])))));
   q.append(how,src,ask,ol);if(tool)q.append(tool);return q;
 }
 const HT={},height=d=>{if(!HT[d.id]){const q=draw(d,10,[0,1,2,3]);$("lab").replaceChildren(q);HT[d.id]=q.getBoundingClientRect().height}return HT[d.id]};
@@ -16191,7 +16202,7 @@ function page(part,p,all,g){
   const pg=mk("div","page");pg.dataset.part=part;
   if(!p){const h=mk("div","head",mk("h1","",title())),l=mk("div","lines",mk("span","w","Name:"),mk("span","","Class:"),mk("span","","No:"),mk("span","","Date:"),mk("span","s","Score:"));
     h.firstChild.style.fontSize=Math.min(13,13*56/title().length)+"pt";   // always one line
-    if(S.ab)h.append(mk("div","abc",g));h.append(l);
+    if(S.ab)h.append(mk("div","abc",g));h.append(l,mk("div","mark","Answers"));
     const n=T?T.n:10;h.append(mk("div","info",`${n} questions`+(100%n?"":` · ${100/n} points each`)+" · Choose the correct answer."));pg.append(h)}
   pg.append(mk("div","cols",mk("div","col"),mk("div","col")),foot(p?title():"",(S.ab?"Group "+g+" · ":"")+`Page ${p+1} / ${all}`));return pg;
 }
@@ -16259,10 +16270,12 @@ function show(){
   const P=$("pages");let l=[];
   if(S.kind==="test"&&T)l=[...testPages("A"),...(S.ab?testPages("B"):[]),...keyPages()];
   if(S.kind==="words"&&W)l=wordPages();
-  P.replaceChildren(...l);$("lab").replaceChildren();
+  P.replaceChildren(...l);P.classList.remove("marked");$("lab").replaceChildren();
   zoom();const y=$("bar").scrollTop;bar();$("bar").scrollTop=y;
 }
-function print(parts){
+// marked: the same test with a frame around the right answers, for the teacher. The frames stay on the screen until the next change or the next print.
+function print(parts,marked=false){
+  $("pages").classList.toggle("marked",marked);say=marked?"The right answers are marked on the paper. “Questions only” takes the frames away.":"";tell();
   const l=[...document.querySelectorAll("#pages .page")].filter(p=>{const on=!parts||parts.includes(p.dataset.part);p.classList.toggle("on",on);p.classList.remove("end");return on});
   if(!l.length)return;l[l.length-1].classList.add("end");document.title=title();window.print();
 }
@@ -16283,7 +16296,7 @@ function bar(){
   $("bar").replaceChildren(grp("",B("Test",test,()=>kindOf("test")),B("Word sheet",!test,()=>kindOf("words"))),g,
     ...(test?[grp("Pages",...[1,2,4].map(x=>B(x,S.pages===x,()=>{S.pages=x;make()}))),mk("label","","Questions ",n),grp("Groups",B("One",!S.ab,()=>{S.ab=false;show()}),B("A and B",S.ab,()=>{S.ab=true;show()}))]:[grp("Small pictures",B("Yes",S.pics,()=>{S.pics=true;show()}),B("No",!S.pics,()=>{S.pics=false;show()}))]),
     u,mk("label","t","Title ",t),B(test?"New questions":"New exercises",false,make),
-    ...(ready?[grp("Print:",...(test?[...(S.ab?["A","B"]:["A"]).map(x=>B(S.ab?"Group "+x:"Test",false,()=>print([x]),"go")),B("Answer key",false,()=>print(["K"]),"go"),B("All",false,()=>print(),"go")]:[B("Word sheet",false,()=>print(),"go")]))]:[]),mk("div",""));
+    ...(ready?[grp("Print:",...(test?[...(S.ab?["A","B"]:["A"]).map(x=>B(S.ab?"Group "+x:"Questions only",false,()=>print([x]),"go")),B("Answer key",false,()=>print(["K"]),"go"),B(S.ab?"A + B + key":"Questions + key",false,()=>print(),"go"),B("Answers marked",false,()=>print(["A","B"],true),"go")]:[B("Word sheet",false,()=>print(),"go")]))]:[]),mk("div",""));
   $("bar").lastChild.id="msg";if(ready)$("msg").previousSibling.classList.add("p");tell();
 }
 document.body.append(Object.assign(mk("div"),{id:"bar"}),Object.assign(mk("div"),{id:"pages"}),Object.assign(mk("div"),{id:"lab"}));
@@ -16669,6 +16682,58 @@ setup();
 })();
 
 </script>
+<script type="text/plain" id="f_rules">
+// ===== RULES: the card with the rules of Class Game and Mystery Boxes. The button "❓ Rules" on their first screen opens it; it never opens by itself. =====
+// play() adds this block to these two sections, after the icons and before f_back (which closes the card with "← Back"). "Türkçe" changes the same card into Turkish and back.
+// Five lines at most and short, so that the card fits on one board screen and can be read from the back of the class. Each line: picture (from PICS), English title and text, Turkish title and text.
+(()=>{
+const setup=document.getElementById("setupScreen");
+const LINES=setup?[
+  ["🧩","Make a sentence","Teams take turns. Make one sentence with your word cards.","Cümle kur","Takımlar sırayla oynar. Kelime kartlarınla bir cümle kur."],
+  ["👩‍🏫","The teacher checks","Wrong sentence: no points.","Öğretmen onaylar","Cümle yanlışsa puan yok."],
+  ["⭐","Points","Every word is 2 points. A word from the Open Market is 1 point. Free helpers are 0.","Puanlar","Her kelime 2 puan. Open Market'tan (açık pazar) alınan kelime 1 puan. Free helpers (yardımcı kelimeler) 0 puan."],
+  ["🚀","Extra points","Mission +3. Six words or more +2. Two correct turns in a row +2.","Ek puanlar","Görev (Mission) +3. Altı ya da daha çok kelime +2. Üst üste iki sırada doğru cümle +2."],
+  ["🔄","Turn time","When your time ends, the next team plays. The highest score wins.","Sıra süresi","Süren bitince sıra öbür takıma geçer. En yüksek puan kazanır."]
+]:[
+  ["👆","Choose a box","Teams take turns. Tap a box and answer the question.","Bir kutu seç","Takımlar sırayla oynar. Bir kutuya dokun ve soruyu cevapla."],
+  ["⭐","Points","Easy 10, medium 15, hard 20. Wrong answer: no points.","Puanlar","Kolay 10, orta 15, zor 20. Yanlış cevaba puan yok."],
+  ["🎁","Surprise boxes","Some boxes hide a surprise. You can win or lose points!","Sürpriz kutular","Bazı kutulardan sürpriz çıkar. Puan kazanabilir ya da kaybedebilirsin!"],
+  ["🔄","Next team","There is no clock. Tap “Next team” to go on.","Sıradaki takım","Süre yok. Devam etmek için “Next team” düğmesine dokun."],
+  ["🏆","The winner","Open all the boxes. The highest score wins.","Kazanan","Bütün kutuları açın. En yüksek puan kazanır."]
+];
+const mk=(tag,cls,...k)=>{const e=document.createElement(tag);e.className=cls;e.append(...k);return e};
+const btn=(text,cls,fn)=>{const b=mk("button",cls,text);b.type="button";b.onclick=fn;return b};
+let box=null,from=null;
+// Class Game makes its whole page bigger on a large board (body zoom); the card has its own size, so it takes that back
+const size=()=>{if(box)box.style.zoom=1/(parseFloat(document.body.style.zoom)||1)};
+addEventListener("resize",()=>setTimeout(size,50));
+const close=()=>{if(!box)return;box.remove();box=null;removeEventListener("keydown",keys,true);if(from&&from.isConnected)from.focus({preventScroll:true})};
+const keys=e=>{e.stopPropagation();if(e.key==="Escape"){e.preventDefault();close()}};
+function draw(tr){
+  const card=mk("div","ru-card",mk("h1","",tr?"Kurallar":"Rules"),...LINES.map(l=>mk("div","ru-line",picture(l[0]),mk("div","",mk("b","",l[tr?3:1]),mk("p","",l[tr?4:2])))),
+    btn(tr?"Tamam":"OK ▶","ru-ok",close)),b=btn(tr?"English":"Türkçe","ru-tr",()=>{draw(!tr);box.querySelector(".ru-tr").focus({preventScroll:true})});
+  card.lang=tr?"tr":"en";b.lang=tr?"en":"tr";card.setAttribute("role","dialog");card.setAttribute("aria-modal","true");card.setAttribute("aria-label",tr?"Kurallar":"Rules");card.prepend(b);box.replaceChildren(card);
+}
+window.rulesCard={open(){if(box)return;from=document.activeElement;box=mk("div","ru-over");draw(false);size();document.body.append(box);addEventListener("keydown",keys,true);box.querySelector(".ru-ok").focus({preventScroll:true})},close,isOpen:()=>!!box};
+document.head.append(Object.assign(document.createElement("style"),{textContent:`
+.ru-over{position:fixed;inset:0;z-index:100;display:grid;place-items:safe center;overflow:auto;padding:54px 14px 20px;background:#16255cf0;font-size:clamp(15px,min(1.5vw,2.7vh),34px)}
+.ru-over :where(:not(.pic,.pic *)){all:revert;box-sizing:border-box;font-family:'Baloo 2',system-ui,sans-serif;color:#16255c}
+.ru-over .ru-card{position:relative;width:min(46em,100%);display:grid;gap:.7em;background:#fffdf5;border:3px solid #16255c;border-radius:1.2em;padding:.9em 1.5em 1.1em;text-align:left}
+.ru-over h1{margin:0;text-align:center;font-size:2em;font-weight:800;line-height:1.1}
+.ru-over .ru-line{display:flex;gap:.9em;align-items:center}.ru-over .ru-line .pic{flex:none;width:2.7em;height:2.7em}
+.ru-over b{display:block;font-size:1.3em;font-weight:800;line-height:1.15}.ru-over p{margin:0;font-size:1.15em;font-weight:600;line-height:1.25}
+.ru-over button{border:3px solid #16255c;font-weight:800;cursor:pointer;touch-action:manipulation}.ru-over button:focus-visible{outline:3px solid #ff9a1f;outline-offset:2px}
+.ru-over .ru-ok{justify-self:center;min-width:7em;min-height:46px;margin-top:.1em;padding:.1em 1.2em;border-radius:16px;background:#ffd447;font-size:1.3em}
+.ru-over .ru-tr{position:absolute;right:.8em;top:.8em;min-height:40px;padding:0 .9em;border-radius:99px;background:#fff;font-size:1em}
+.ru-over~.bk-b.bk-b.fix,body:has(>.ru-over)>.bk-b.bk-b.fix{z-index:101}
+#btnRules{font-size:1.25rem;font-weight:800;border:3px solid #16255c;border-radius:18px;background:#fff;color:#16255c;padding:8px 22px;margin-left:auto;cursor:pointer;box-shadow:0 5px 0 #16255c}
+#btnRules:active{transform:translateY(4px);box-shadow:0 1px 0 #16255c}#btnRules:focus-visible{outline:3px solid #ff9a1f;outline-offset:2px}
+@media(max-width:640px){#btnRules{width:100%;margin:0}}
+`}));
+// Class Game: the button stands next to "Start Game". Mystery Boxes puts its own button on its first screen.
+if(setup){const b=btn("","",()=>rulesCard.open());b.id="btnRules";b.append(picture("❓")," Rules");document.getElementById("btnStartGame").before(b)}
+})();
+</script>
 <script type="text/plain" id="f_back">
 // ===== BACK: a small button "← Back" on the left corner of the card, across from "Türkçe". One tap = one screen back. It is the only way out of a section, so every screen needs it. =====
 // play(), worldDoc() and printDoc() add this block to every section. A section says where "back" goes with window.stepBack():
@@ -16681,13 +16746,16 @@ if(!window.stepBack)window.stepBack=
   cls?()=>cls.classList.contains("hidden")?null:{again:true,ask:window.liveGame()?"Leave this game?\n\nIt is saved. To continue it, tap “Continue last game”.":""}:
   app?()=>app.querySelector("#t")?{ask:"Stop this game?\n\nThe stars of this game will be lost.",go:only()?null:()=>{hush();home()}}:only()?null:/ points$/.test((app.querySelector("h1")||{}).textContent||"")?{go(){hush();home()}}:null:
   ()=>null;
+// the rules of Class Game and Mystery Boxes (block f_rules) lie on top of a screen: back closes them first
+const under=window.stepBack,ruled=()=>!!window.rulesCard&&rulesCard.isOpen();
+window.stepBack=()=>ruled()?{go:rulesCard.close}:under();
 // the mistakes opened from My progress: back goes straight to My progress
 function only(){try{return!!S.only}catch(e){return false}}
 const make=c=>{const b=document.createElement("button");b.type="button";b.className="bk-b "+c;b.textContent="← Back";b.onclick=e=>{e.stopPropagation();window.onBack&&window.onBack()};return b};
 const one=(host,c,show=true)=>{let b=host.querySelector(":scope>.bk-b");if(!show){if(b)b.remove();return}if(!b)host.prepend(b=make(c));return b};
 function place(){
   const s=window.stepBack();
-  if(cls){one(document.querySelector("#mainHeader>div>div"),"in");const t=document.getElementById("transition"),r=document.getElementById("raffle");one(document.body,"fix top",!!t&&!t.classList.contains("hidden")||!!r&&!r.hidden)}   // "Who goes first?" and "Your turn" cover the header
+  if(cls){one(document.querySelector("#mainHeader>div>div"),"in");const t=document.getElementById("transition"),r=document.getElementById("raffle");one(document.body,"fix top",!!t&&!t.classList.contains("hidden")||!!r&&!r.hidden||ruled())}   // "Rules", "Who goes first?" and "Your turn" cover the header
   else if(paper)one(document.getElementById("bar"),"in");
   else if(app&&app.classList.contains("mb"))one(document.body,"fix");
   else{
@@ -17182,7 +17250,11 @@ function about(card){
 }
 
 // ---- the main menu: what every button opens, how to write the code
-const MODES={"Senbika":"3 dakikalık alıştırma. Cümle kur, doğru cevabı seç.","Practice Test":"10 soruluk, 20 dakikalık test.",Wordbika:"Kelime öğren ve tekrar et.","Rule the World":"Dünya haritasında yarışma oyunu.","My progress":"Sonuçların, yanlışların ve sırada ne olduğu.","Class Game":"Sınıfta öğretmenle oynanır.","Mystery Boxes":"Sınıfta öğretmenle oynanır.",Books:"Ders kitabı, öğretmen içindir."};
+const PARTS={   // what to do in the part whose list is open; the name stands above the list (about() in the last script)
+ "Senbika":["*Senbika*: 3 dakika boyunca cümle kur, boşluk doldur, doğru cevabı seç.","Doğru cevap 10 yıldız kazandırır, yanlış cevap 3 yıldız götürür.","Oyun bitince yanlışlarını yeniden çözebilirsin."],
+ "Practice Test":["*Practice Test*: 10 soruluk, 20 dakikalık test.","3 yanlış 1 doğruyu götürür. Boş bıraktığın soru puan götürmez.","Test bitince doğru cevapları ve nedenlerini görürsün."],
+ Wordbika:["*Wordbika*: yeni kelimeleri anlamı, sesi ve örnek cümlesiyle öğren.","Öğrendiğin kelimeler sonraki günlerde yeniden sorulur.","Hazır olunca *Word Test* ile kendini dene."],
+ Grammar:["*Grammar*: dil bilgisi konularını öğren.","Her konuda slayt, yazdırılabilen bir özet, çoğunda video da var."]};
 const SAY=[[/code is not right/,"Bu kod doğru değil. Kâğıttaki koda bakıp yeniden yaz."],[/student list is not ready/,"Öğrenci listesi hazır değil. Öğretmenine söyle."],[/[Nn]o connection/,"İnternet bağlantısı yok. Bağlanıp yeniden dene."]];
 function screen(){
   const h=menu.querySelector("h1,h2");if(!h)return null;
@@ -17196,8 +17268,9 @@ function screen(){
   if(/Coming soon/.test(t))return{en,tr:"Yakında",l:["Bu bölüm senin sınıfın için henüz hazır değil.",back]};
   if(/^Mixed Test/.test(t))return{en,tr:"Karışık test",l:["Bitirdiğiniz ünitelerin hepsinden 10 soru gelir.","*Units 1–5*: 1. üniteden 5. üniteye kadar. Sınıfta bitirdiğiniz son üniteyi seç.",back]};
   if(/choose a topic/.test(t))return{en,tr:"Bir konu seç",l:["*Slides*: konuyu adım adım anlatan slaytlar. Dokundukça cevaplar açılır.","*Video*: konunun İngilizce anlatımı. İstersen Türkçe altyazıyı aç.","*Summary*: yazdırabileceğin konu özeti. Alıştırmaları ve cevapları da var.",back]};
-  if(/grade/.test(t))return{en,tr:"Sınıfını seç",l:["*Grade* sınıf demektir. Kaçıncı sınıftaysan ona dokun.",back]};
-  if(/choose|words$/i.test(t)&&menu.querySelector(".row button"))return{en,tr:"Bir konu seç",l:["*Theme* tema, *Unit* ünite demektir.","Derste işlediğiniz konuya dokun.",...(/🔒/.test(menu.textContent)?["🔒 olan konulara sınıfınız henüz gelmedi."]:[]),back]};
+  const part=menu.querySelector(".what"),does=part&&PARTS[part.dataset.part]||[];   // the part whose list this is
+  if(/grade/.test(t))return{en,tr:"Sınıfını seç",l:[...does,"*Grade* sınıf demektir. Kaçıncı sınıftaysan ona dokun.",back]};
+  if(/choose/i.test(t)&&menu.querySelector(".row button"))return{en,tr:"Bir konu seç",l:[...does,"*Theme* tema, *Unit* ünite demektir.","Derste işlediğiniz konuya dokun.",...(/🔒/.test(menu.textContent)?["🔒 olan konulara sınıfınız henüz gelmedi."]:[]),back]};
   return null;
 }
 
@@ -17588,6 +17661,9 @@ const COLOUR={"Senbika":["#8fd0ff","#5b9fd9"],"Class Game":["#ffa9a0","#e0776e"]
  Wordbika:["#74e3d2","#3fb09f"],Grammar:["#ffb765","#db8a33"],Books:["#ffaee0","#db7bb6"],"My progress":["#c9d3e6","#93a1bd"]};
 const paint=(e,name)=>{const[c,d]=COLOUR[name];e.style.setProperty("--c",c);e.style.setProperty("--d",d);return e};
 const PART={home:"Senbika",test:"Practice Test",words:"Wordbika",grammar:"Grammar"},partRow=(mode,d)=>{if(PART[mode])paint(d,PART[mode]).classList.add("part");return d};
+// the same name, picture and lines above the list of grades and the list of themes, so that everybody sees which part is open and what it is for
+const ICON={home:"🏠",test:"📝",words:"🔤",grammar:"🧩"};
+const about=(mode,g="")=>{const name=PART[mode],d=paint(el("div"),name),x=el("div"),h=el("b",name),tr=el("small",WHAT[name][1]),p=picture(ICON[mode]);d.className="what";d.dataset.part=name;tr.lang="tr";if(g)h.append(" · Grade "+g);x.append(h,el("small",WHAT[name][0]),tr);d.append(p,x);return d};
 const tile=(b,icon,name)=>{paint(b,name);const top=el("span"),tr=el("small",WHAT[name][1]);top.className="top";top.append(picture(icon));tr.lang="tr";b.replaceChildren(top,el("b",name),el("small",WHAT[name][0]),tr);b.parentNode.classList.add("tiles")};
 // the modes: a card for every part; the grades: a big picture on the left, the name next to it
 const modes=(...k)=>{const d=row(...k);d.classList.add("modes");k.forEach(b=>{const[name]=b.textContent.split(" ",1),word=b.textContent.slice(name.length+1);if(WHAT[word])return tile(b,name,word);b.replaceChildren(picture(name),el("span",word))});return d};
@@ -17631,14 +17707,14 @@ const gradeLevel=()=>user?1:2,listLevel=()=>myGrade()?2:gradeLevel()+1;   // a s
 function grades(mode){
   const mine=myGrade();
   if(mine)return POOLS[poolKey(mode,mine)].length?pools(poolKey(mode,mine)):show(el("h1","Coming soon"),note("This part is not ready for Grade "+mine+" yet."),backTo(all,2));
-  show(el("h1",(mode==="words"?"Wordbika – choose":"Choose")+" your grade"),partRow(mode,modes(...openGrades(mode).map(([g,name])=>el("button",name,()=>pools(poolKey(mode,g)))))),backTo(()=>user?main():askName(mode),gradeLevel()));
+  show(about(mode),el("h1","Choose your grade"),partRow(mode,modes(...openGrades(mode).map(([g,name])=>el("button",name,()=>pools(poolKey(mode,g)))))),backTo(()=>user?main():askName(mode),gradeLevel()));
 }
 // A student opens the themes up to the theme of the class (the teacher chooses it on the Teacher page); the later ones are locked. Without a class theme, and for the teacher, all are open.
 const openThemes=list=>{const i=onPath()?list.findIndex(p=>p.id===user.now):-1;return i<0?list.length:i+1};
 // the themes or units of one list in POOLS
 function pools(key){
   const mode=/^[a-z]+/.exec(key)[0],g=/\d*$/.exec(key)[0]||"6",n=openThemes(POOLS[key]);
-  show(el("h1",mode==="words"?"Wordbika – Grade "+g+" words":g==="8"?"Choose a unit":"Choose a theme"),...(n<POOLS[key].length?[note("🔒 = your class is not there yet.")]:[]),partRow(mode,row(...POOLS[key].map((p,i)=>{const b=el("button",(i<n?"":"🔒 ")+p.name+(p.soon?" (soon)":""),()=>mode==="grammar"?topics(p,key):play(mode,p,null,()=>pools(key)));b.disabled=!!p.soon||i>=n;return b}))),...(key==="test8"&&n>1?[el("button","🎯 Mixed Test",mixed)]:[]),backTo(()=>myGrade()?all():grades(mode),listLevel()));
+  show(about(mode,g),el("h1",g==="8"||g==="4"?"Choose a unit":"Choose a theme"),...(n<POOLS[key].length?[note("🔒 = your class is not there yet.")]:[]),partRow(mode,row(...POOLS[key].map((p,i)=>{const b=el("button",(i<n?"":"🔒 ")+p.name+(p.soon?" (soon)":""),()=>mode==="grammar"?topics(p,key):play(mode,p,null,()=>pools(key)));b.disabled=!!p.soon||i>=n;return b}))),...(key==="test8"&&n>1?[el("button","🎯 Mixed Test",mixed)]:[]),backTo(()=>myGrade()?all():grades(mode),listLevel()));
 }
 // Grammar: the topics of one theme, each with slides, a video and a page to print
 function topics(p,key){
@@ -17703,9 +17779,9 @@ function play(mode,pool,keys,up=QUIZ?quizStart:main){   // keys: Senbika with on
     lesson:()=>{const w=$("f_words").textContent,js=x=>JSON.stringify(x).replace(/</g,"\\u003c"),linked=mode==="quiz";return`Object.assign(window,${js({QUIZ_LINK:linked?QUIZ:"",QUIZ_NAME:linked?player:"",QUIZ_SIGNED:!!(user&&user.role==="student"),QUIZ_CODES:!TRIAL&&!!user&&user.role==="teacher",PLACE_ID:user&&user.tid||""})});const THEMES=${js({5:POOLS.home5,6:POOLS.home,8:POOLS.home8})};const WORDS_ALL=()=>({${w.slice(w.indexOf("const SETS={")+12,w.indexOf("\n}[UNIT_ID]"))}\n});`+$("icons").textContent+$("f_test5").textContent+$("f_g5").textContent+$("f_lesson").textContent},
     test:()=>`const PLAYER=${JSON.stringify(player).replace(/</g,"\\u003c")},TEST_ID=${JSON.stringify(pool.id)},THEME_NAME=${JSON.stringify(pool.name)};`+$("f_sol").textContent+(pool.id[0]==="G"?$(pool.id.startsWith("G5")?"f_test5":"f_lgs").textContent:"")+$("f_test").textContent}[mode==="quiz"?"lesson":mode];
   const add=code=>"<script>"+code+"<\/script>";
-  const teams=()=>add($("icons").textContent+"watchTeams();"),step=add($("f_back").textContent);
-  f.srcdoc=mode==="print"?printDoc():mode==="world"?worldDoc(myGrade()?[myGrade()]:openGrades("home").map(x=>x[0])):mode==="class"?decode("f_class")+teams()+step:decode("f_home")+add($("f_quiz").textContent)+(extra?add(extra()):"")
-    +(mode==="home"&&pool.id[0]==="G"?add(`const UNIT_NAME=${JSON.stringify(pool.name)};`+(pool.id.startsWith("G5")?$("f_test5").textContent+$("f_g5").textContent:$("f_sol").textContent+$("f_lgs").textContent+$("f_home8").textContent)):"")+(mode==="home"?teams():"")+(mode==="box"||mode==="lesson"?"":add($("trhelp").textContent))+step;
+  const teams=()=>add($("icons").textContent+"watchTeams();"),rules=add($("f_rules").textContent),step=add($("f_back").textContent);
+  f.srcdoc=mode==="print"?printDoc():mode==="world"?worldDoc(myGrade()?[myGrade()]:openGrades("home").map(x=>x[0])):mode==="class"?decode("f_class")+teams()+rules+step:decode("f_home")+add($("f_quiz").textContent)+(extra?add(extra()):"")
+    +(mode==="home"&&pool.id[0]==="G"?add(`const UNIT_NAME=${JSON.stringify(pool.name)};`+(pool.id.startsWith("G5")?$("f_test5").textContent+$("f_g5").textContent:$("f_sol").textContent+$("f_lgs").textContent+$("f_home8").textContent)):"")+(mode==="home"?teams():"")+(mode==="box"?rules:mode==="lesson"?"":add($("trhelp").textContent))+step;
 }
 // PRINT (block f_print): paper tests and word sheets for the teacher. The question blocks run on an empty page here, without the Home page.
 function printDoc(){
